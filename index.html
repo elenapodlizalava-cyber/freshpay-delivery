@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FreshPay Delivery</title>
+    <meta name="description" content="FreshPay Delivery: стильная доставка продуктов с картой, корзиной, Google входом, AI поддержкой и QR пополнением." />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" aria-label="Навигация FreshPay">
+        <a class="logo" href="#catalog" aria-label="FreshPay Delivery">
+          <span class="logo-mark">F</span>
+          <span class="logo-text">FreshPay</span>
+        </a>
+
+        <nav class="category-nav" id="categoryNav" aria-label="Категории продуктов"></nav>
+
+        <button class="ai-mini" id="openAiMini" type="button">
+          <span class="ai-dot"></span>
+          <span>FreshPay AI</span>
+        </button>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="address-control">
+            <span class="address-icon" aria-hidden="true"></span>
+            <label>
+              <span>Адрес доставки</span>
+              <input id="addressInput" value="Уфа, ул. Ленина, 5" autocomplete="street-address" />
+            </label>
+          </div>
+
+          <div class="topbar-actions">
+            <button class="ghost-button" id="openDeposit" type="button">QR пополнение</button>
+            <button class="account-button" id="accountButton" type="button">
+              <span id="accountAvatar" class="avatar">?</span>
+              <span id="accountName">Войти</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <div class="command-head">
+              <p class="eyebrow">FreshPay Market</p>
+              <h1>Ближайший магазин уже выбран.</h1>
+              <p class="hero-lead">Каталог, карта, корзина и QR-кошелек в одном темном приложении.</p>
+            </div>
+            <div class="route-card">
+              <div>
+                <span>Маршрут</span>
+                <strong>Ленина, 5 → ваш адрес</strong>
+              </div>
+              <div>
+                <span>ETA</span>
+                <strong>12-16 мин</strong>
+              </div>
+            </div>
+            <div class="hero-metrics" aria-label="Метрики доставки">
+              <div><strong>31</strong><span>товар с фото</span></div>
+              <div><strong>4</strong><span>магазина на карте</span></div>
+              <div><strong>QR</strong><span>demo deposit</span></div>
+            </div>
+            <button class="primary-button hero-cta" id="heroCatalogButton" type="button">Открыть каталог</button>
+          </div>
+
+          <div class="hero-map-card">
+            <div class="map-toolbar">
+              <div>
+                <span class="map-label">Карта города</span>
+                <strong id="activeStoreName">FreshPay Market Центр</strong>
+              </div>
+              <button class="icon-button" id="locateButton" type="button" aria-label="Обновить карту">⌖</button>
+            </div>
+            <div id="mapCanvas" class="map-canvas" aria-label="Карта с дорогами и продуктовыми магазинами">
+              <iframe
+                class="google-embed-map"
+                title="Google карта продуктовых магазинов Уфы"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%D1%8B%20%D0%A3%D1%84%D0%B0&t=m&z=13&output=embed"
+              ></iframe>
+              <div class="fallback-map map-overlay-guide">
+                <div class="road road-a"></div>
+                <div class="road road-b"></div>
+                <div class="road road-c"></div>
+                <div class="road road-d"></div>
+                <div class="route route-main"></div>
+                <button class="map-pin pin-center active" data-store-id="center">12 мин</button>
+                <button class="map-pin pin-green" data-store-id="green">18 мин</button>
+                <button class="map-pin pin-prospect" data-store-id="prospect">24 мин</button>
+                <button class="map-pin pin-south" data-store-id="south">29 мин</button>
+                <span class="district district-one">Центр</span>
+                <span class="district district-two">Проспект</span>
+                <span class="district district-three">Зеленая роща</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="workspace">
+          <section class="catalog" id="catalog">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Каталог</p>
+                <h2 id="catalogTitle">Хиты по нормальной цене</h2>
+              </div>
+              <div class="catalog-tools">
+                <input id="searchInput" placeholder="Поиск по товарам" aria-label="Поиск по товарам" />
+                <button class="ghost-button" id="resetFilters" type="button">Сброс</button>
+              </div>
+            </div>
+            <div class="product-grid" id="productGrid" aria-live="polite"></div>
+          </section>
+
+          <aside class="right-stack">
+            <section class="account-panel">
+              <p class="eyebrow">Аккаунт</p>
+              <div class="identity-line">
+                <span id="accountPanelAvatar" class="avatar large">?</span>
+                <div>
+                  <strong id="accountPanelName">Гость FreshPay</strong>
+                  <span id="accountPanelEmail">Войдите, чтобы закрепить корзину</span>
+                </div>
+              </div>
+              <button class="primary-button full-width" id="openAccountPanel" type="button">Вход в аккаунт</button>
+            </section>
+
+            <section class="store-panel">
+              <p class="eyebrow">Супермаркеты</p>
+              <div id="storeList" class="store-list"></div>
+            </section>
+
+            <section class="cart-panel" aria-label="Корзина">
+              <div class="cart-title">
+                <div>
+                  <p class="eyebrow">Корзина</p>
+                  <h2>Ваш заказ</h2>
+                </div>
+                <span id="cartCount" class="cart-count">0</span>
+              </div>
+              <div id="cartList" class="cart-list empty">Добавьте товары из каталога</div>
+              <div class="cart-total">
+                <div><span>Товары</span><strong id="subtotalValue">0 ₽</strong></div>
+                <div><span>Доставка</span><strong id="deliveryValue">0 ₽</strong></div>
+                <div><span>Сервис</span><strong id="serviceValue">0 ₽</strong></div>
+                <div class="total-line"><span>Итого</span><strong id="totalValue">0 ₽</strong></div>
+              </div>
+              <button class="primary-button full-width" id="checkoutButton" type="button">Оформить заказ</button>
+            </section>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="modal account-modal" id="accountModal">
+      <form method="dialog" class="modal-card account-card">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">единый профиль</p>
+            <h2>Вход в аккаунт</h2>
+          </div>
+          <button class="icon-button" aria-label="Закрыть">×</button>
+        </div>
+        <div class="account-login-layout">
+          <div class="account-visual">
+            <span id="modalAvatar" class="avatar xl">?</span>
+            <strong id="modalAccountName">Гость FreshPay</strong>
+            <span id="modalAccountEmail">Корзина, QR и история будут закреплены за одним профилем</span>
+          </div>
+          <div class="account-actions">
+            <div id="googleButton" class="google-slot"></div>
+            <p id="googleStatus" class="account-note">Google Identity готовится к загрузке.</p>
+            <button class="primary-button full-width subtle" id="demoLogin" type="button">Dev fallback: demo Google</button>
+            <button class="ghost-button full-width" id="logoutButton" type="button">Выйти из аккаунта</button>
+            <p class="account-note">Для настоящего входа укажи GOOGLE_CLIENT_ID в config.js. Секреты сюда не вставляются, только публичный OAuth client id.</p>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="depositModal">
+      <form method="dialog" class="modal-card">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Demo deposit</p>
+            <h2>QR пополнение</h2>
+          </div>
+          <button class="icon-button" aria-label="Закрыть">×</button>
+        </div>
+        <div class="deposit-layout">
+          <div class="qr-box">
+            <canvas id="qrCanvas" width="220" height="220" aria-label="QR код пополнения"></canvas>
+          </div>
+          <div class="deposit-form">
+            <label>
+              <span>Сумма</span>
+              <input id="depositAmount" value="2500" inputmode="numeric" />
+            </label>
+            <label>
+              <span>Wallet ID</span>
+              <input id="walletId" readonly />
+            </label>
+            <p id="qrPayload" class="payload-text"></p>
+            <button class="primary-button" id="refreshQr" type="button">Сгенерировать новый QR</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <aside class="ai-drawer" id="aiDrawer" aria-label="FreshPay AI поддержка" aria-hidden="true">
+      <div class="ai-head">
+        <div>
+          <p class="eyebrow">FreshPay AI</p>
+          <h2>Поддержка</h2>
+        </div>
+        <button class="icon-button" id="closeAi" type="button" aria-label="Закрыть поддержку">×</button>
+      </div>
+      <div class="ai-context">
+        <div>
+          <span>Магазин</span>
+          <strong id="aiStoreName">FreshPay Market Центр</strong>
+        </div>
+        <div>
+          <span>Корзина</span>
+          <strong id="aiCartSummary">0 товаров</strong>
+        </div>
+      </div>
+      <div class="quick-prompts">
+        <button data-prompt="Где мой заказ?">Где мой заказ?</button>
+        <button data-prompt="Как работает QR пополнение?">QR пополнение</button>
+        <button data-prompt="Посоветуй фрукты">Посоветуй фрукты</button>
+        <button data-prompt="Что сейчас выгодно?">Что выгодно?</button>
+      </div>
+      <div class="chat-log" id="chatLog">
+        <div class="message ai">Я FreshPay AI. Могу подсказать по доставке, корзине, товарам и demo QR пополнению.</div>
+      </div>
+      <div class="chat-compose">
+        <input id="chatInput" placeholder="Напишите вопрос" aria-label="Сообщение FreshPay AI" />
+        <button id="sendChat" type="button">Отправить</button>
+      </div>
+    </aside>
+
+    <div class="scrim" id="scrim"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
